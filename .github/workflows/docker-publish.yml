@@ -2,7 +2,7 @@ name: Docker Build & Publish
 
 on:
   push:
-    branches: [main, v2]
+    branches: [v2]
   release:
     types: [published]
   workflow_dispatch:
@@ -39,8 +39,6 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
-            # Push to main -> dev (v1 line)
-            type=raw,value=dev,enable=${{ github.ref == 'refs/heads/main' && github.event_name != 'release' }}
             # Push to v2 -> v2-dev, plus v2-<short sha> for pinning a build
             type=raw,value=v2-dev,enable=${{ github.ref == 'refs/heads/v2' }}
             type=sha,prefix=v2-,enable=${{ github.ref == 'refs/heads/v2' }}

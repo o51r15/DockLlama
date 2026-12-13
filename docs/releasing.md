@@ -22,5 +22,5 @@ container recreated on `latest` then stopped with "Database schema v12 is newer 
 (v11)".
 
 History: `v2.0.0` (November 2026) was the first release of the rewrite; `v2.0.1` followed the next day to
-ship schema v12 (one model for every container). The original version is on the
-locked `main` branch and the `v1-final` tag.
+ship schema v12 (one model for every container). The original version is kept at
+the `v1-final` tag.
