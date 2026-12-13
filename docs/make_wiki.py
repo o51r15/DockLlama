@@ -75,11 +75,11 @@ def section(readme: str, heading: str) -> str:
 
 def home(readme: str) -> str:
     intro = readme.split("## Install", 1)[0]
-    intro = re.sub(r"^<p align=\"center\">.*?</p>\n+", "", intro, flags=re.S)
     intro = intro.replace("# DockLlama", "# DockLlama 2", 1)
+    # Repository-relative images and assets don't resolve on the wiki.
+    intro = re.sub(r'(src="|!\[[^\]]*\]\()(assets|docs)/', rf"\1{REPO}/raw/v2/\2/", intro)
     pages = "\n".join(f"- [{TITLES[p]}]({p})" for p in [*PAGES.values(), "FAQ"])
-    return (f"<p align=\"center\"><img src=\"{REPO}/raw/v2/assets/banner.svg\" alt=\"DockLlama\" width=\"600\"></p>\n\n"
-            f"{intro.strip()}\n\n**Install in two minutes:** see [Installation](Installation).\n\n"
+    return (f"{intro.strip()}\n\nTo install, see [Installation](Installation).\n\n"
             f"## What you get\n\n{section(readme, 'What you get')}\n\n## Pages\n\n{pages}\n\n"
             f"Running the original version? Its pages are kept under **v1 (original)** in the sidebar.\n")
 
